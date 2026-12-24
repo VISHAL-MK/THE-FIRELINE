@@ -1,0 +1,13 @@
+{
+  "pr_auc": 0.1851,
+  "iou": 0.1667,
+  "dice": 0.2857,
+  "brier": 0.0573,
+  "pos_rate": 0.0638,
+  "threshold": 0.2,
+  "backend": "xgboost",
+  "train_cells": 2959,
+  "val_cells": 1019,
+  "positive_cells": 272,
+  "split": "spatial_quadrant_br_holdout"
+}

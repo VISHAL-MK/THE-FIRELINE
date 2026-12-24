@@ -1,0 +1,7 @@
+asset_id,name,asset_type,row,col,priority,radius_cells
+TOWN-NE,Coonoor Ridge Settlement,settlement,12,49,10.0,4
+SUB-E,East Power Substation,infrastructure,22,46,8.5,2
+RES-N,Shola Reserve Station,ecological,16,34,7.5,3
+FARM-SE,Tea Estate Mill,economic,36,48,7.0,3
+DEPOT-SW,South Fire Base Depot,infrastructure,52,16,6.0,2
+TOWER-C,Comms Relay Tower,infrastructure,24,25,6.5,2

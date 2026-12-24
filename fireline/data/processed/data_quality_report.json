@@ -1,0 +1,89 @@
+{
+  "schema": {
+    "terrain_file": "terrain_grid.csv",
+    "weather_file": "weather_timeseries.csv",
+    "assets_file": "assets.csv",
+    "history_file": "historical_ignitions.csv",
+    "units_file": "units.csv",
+    "col_step": "step",
+    "col_timestamp": "timestamp",
+    "col_row": "row",
+    "col_col": "col",
+    "col_source_id": "source_id",
+    "col_reliability": "reliability",
+    "col_elevation": "elevation_m",
+    "col_vegetation": "vegetation_density",
+    "col_moisture": "fuel_moisture",
+    "col_fuel_type": "fuel_type",
+    "col_is_water": "is_water",
+    "col_is_road": "is_road",
+    "col_wind_speed": "wind_speed",
+    "col_wind_dir": "wind_dir_deg",
+    "col_temp_c": "temp_c",
+    "col_humidity": "humidity_pct",
+    "wind_speed_unit": "m/s"
+  },
+  "grid_shape": [
+    64,
+    64
+  ],
+  "cell_size_m": 100.0,
+  "tick_minutes": 10.0,
+  "terrain": {
+    "rows_ingested": 4191,
+    "out_of_bounds_dropped": 0,
+    "duplicates_removed": 35,
+    "conflicts_resolved": 60,
+    "outliers_clamped": {
+      "negative_moisture": 15,
+      "moisture_gt_1": 0,
+      "fuel_gt_1": 16,
+      "fuel_lt_0": 0,
+      "elevation_spike": 10
+    },
+    "outliers_total": 41,
+    "missing_imputed": {
+      "elevation": 58,
+      "vegetation": 42,
+      "moisture": 36,
+      "unique_cells_with_any_missing": 133
+    },
+    "non_burnable_cells": 118,
+    "road_cells": 45
+  },
+  "weather": {
+    "steps_ingested": 72,
+    "steps_output": 72,
+    "wind_angles_wrapped": 2,
+    "negative_wind_flagged": 0,
+    "missing_fields_imputed": 7,
+    "steps_with_missing_sensor": 7
+  },
+  "assets": {
+    "count": 6,
+    "max_raw_var": 10.000021934509277
+  },
+  "history": {
+    "records_loaded": 280,
+    "cells_with_events": 272
+  },
+  "units": {
+    "count": 7,
+    "bases": [
+      [
+        10,
+        50
+      ],
+      [
+        52,
+        16
+      ]
+    ]
+  },
+  "blackout_ready_channels": [
+    "missing_mask",
+    "conflict_flag",
+    "conflict_variance",
+    "weather_missing_mask"
+  ]
+}

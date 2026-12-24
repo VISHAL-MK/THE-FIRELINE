@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE FIRELINE — Mission 01 Offline Command Center</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <div>
+        <h1>THE FIRELINE <span class="mission-tag">MISSION 01</span></h1>
+        <p class="subtitle">64×64 Cellular Automata · Physics-Residual AI · Hungarian Multi-Agent Dispatch</p>
+      </div>
+    </div>
+
+    <div class="status-cluster">
+      <span class="pill offline-pill">● 100% OFFLINE</span>
+      <div class="stat-chip">
+        <span class="label">SIM CLOCK</span>
+        <strong id="sim-clock">T+00:00</strong>
+      </div>
+      <div class="stat-chip">
+        <span class="label">TICK</span>
+        <strong id="sim-tick">0 / 72</strong>
+      </div>
+      <div class="stat-chip">
+        <span class="label">SEED</span>
+        <strong id="sim-seed">42</strong>
+      </div>
+      <div class="wind-chip" title="Direction wind is blowing toward">
+        <canvas id="wind-compass" width="40" height="40"></canvas>
+        <div>
+          <span class="label">WIND</span>
+          <strong id="wind-readout">— m/s</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="btn-play" class="btn primary">▶ Play</button>
+      <button id="btn-step" class="btn">+10m</button>
+      <button id="btn-step5" class="btn">+50m</button>
+      <label class="speed-wrap">
+        <span>Speed</span>
+        <input id="speed-slider" type="range" min="1" max="8" value="3" />
+      </label>
+      <button id="btn-reset" class="btn">↺ Reset</button>
+      <button id="btn-new-seed" class="btn">New Seed</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left / Main Dual Simulation Stage -->
+    <section class="stage">
+      <div class="layer-bar">
+        <span class="bar-label">LAYERS:</span>
+        <label class="toggle"><input type="checkbox" id="lyr-terrain" checked /> Terrain</label>
+        <label class="toggle"><input type="checkbox" id="lyr-fuel" checked /> Fuel</label>
+        <label class="toggle"><input type="checkbox" id="lyr-wind" checked /> Wind Vectors</label>
+        <label class="toggle"><input type="checkbox" id="lyr-p30" checked /> AI +30m</label>
+        <label class="toggle"><input type="checkbox" id="lyr-p60" /> AI +60m</label>
+        <label class="toggle"><input type="checkbox" id="lyr-ign" /> Ignition Risk</label>
+        <label class="toggle"><input type="checkbox" id="lyr-var" checked /> Assets (VAR)</label>
+        <label class="toggle"><input type="checkbox" id="lyr-ret" checked /> Firebreaks</label>
+        <label class="toggle"><input type="checkbox" id="lyr-trails" checked /> Unit Trails</label>
+        <span class="hint">Click any cell to ignite hotspot on both maps</span>
+      </div>
+
+      <div class="dual-grid">
+        <div class="map-card">
+          <div class="map-header baseline-head">
+            <div>
+              <h2>BASELINE · NAIVE GREEDY</h2>
+              <p>Nearest active burning cell · No forecast · No deconfliction</p>
+            </div>
+            <div class="map-badges">
+              <span class="metric-badge bad" id="base-burned-badge">0 ha</span>
+              <span class="metric-badge muted" id="base-active-badge">0 active</span>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="canvas-base" width="512" height="512"></canvas>
+          </div>
+        </div>
+
+        <div class="map-card opt-card">
+          <div class="map-header opt-head">
+            <div>
+              <h2>OPTIMISED · AI + HUNGARIAN</h2>
+              <p>Risk-weighted allocation · Indirect firebreaks · Dynamic re-plan</p>
+            </div>
+            <div class="map-badges">
+              <span class="metric-badge good" id="opt-burned-badge">0 ha</span>
+              <span class="metric-badge muted" id="opt-active-badge">0 active</span>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="canvas-opt" width="512" height="512"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bar">
+        <div class="legend">
+          <span><i class="sw" style="background:#ef4444"></i>Active Fire</span>
+          <span><i class="sw" style="background:#f97316"></i>Head Intensity</span>
+          <span><i class="sw" style="background:#272e3a"></i>Burned Out</span>
+          <span><i class="sw" style="background:#22d3ee"></i>Retardant / Break</span>
+          <span><i class="sw" style="background:#1d4ed8"></i>Water / Rock</span>
+          <span><i class="sw" style="background:#facc15"></i>Settlement / VAR</span>
+          <span><i class="sw" style="background:rgba(244,63,94,0.6)"></i>AI +30m Risk</span>
+        </div>
+        <div class="unit-legend">
+          <span>● Crew (GC)</span>
+          <span>■ Engine (FE)</span>
+          <span>◆ Dozer (BD)</span>
+          <span>▲ Air Tanker (AT)</span>
+        </div>
+        <div id="hover-readout" class="hover-readout">Hover map for cell telemetry</div>
+      </div>
+    </section>
+
+    <!-- Right Tactical Telemetry Panel -->
+    <aside class="sidebar">
+      <div class="tabs">
+        <button class="tab active" data-tab="tab-telemetry">Telemetry</button>
+        <button class="tab" data-tab="tab-inject">Injectors</button>
+        <button class="tab" data-tab="tab-audit">Data &amp; AI</button>
+      </div>
+
+      <!-- TAB 1: Telemetry -->
+      <div id="tab-telemetry" class="tab-panel active">
+        <div class="panel-card">
+          <div class="panel-title">LIVE DELTA (OPTIMISED vs BASELINE)</div>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <span class="k-label">Burned Area (ha)</span>
+              <div class="k-vals"><b id="k-opt-burned">0</b><small id="k-base-burned">vs 0</small></div>
+              <span class="k-delta" id="k-delta-burned">—</span>
+            </div>
+            <div class="kpi">
+              <span class="k-label">Asset Loss (VAR)</span>
+              <div class="k-vals"><b id="k-opt-var">0</b><small id="k-base-var">vs 0</small></div>
+              <span class="k-delta" id="k-delta-var">—</span>
+            </div>
+            <div class="kpi">
+              <span class="k-label">Travel Dist (km)</span>
+              <div class="k-vals"><b id="k-opt-dist">0</b><small id="k-base-dist">vs 0</small></div>
+              <span class="k-delta" id="k-delta-dist">—</span>
+            </div>
+            <div class="kpi">
+              <span class="k-label">Re-plans / Tick ms</span>
+              <div class="k-vals"><b id="k-opt-replans">0</b><small id="k-opt-ms">0 ms</small></div>
+              <span class="k-delta neutral" id="k-status-contain">Active</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title">BURNED AREA TRAJECTORY (ha)</div>
+          <canvas id="spark-burned" width="320" height="92"></canvas>
+          <div class="spark-legend">
+            <span class="leg-base">— Baseline</span>
+            <span class="leg-opt">— Optimised</span>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title">ACTIVE FIRE FRONT (cells)</div>
+          <canvas id="spark-active" width="320" height="78"></canvas>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title">OPTIMISED UNITS (CLICK TO FAIL/RESTORE)</div>
+          <div id="unit-list" class="unit-list"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Live Environmental Injectors -->
+      <div id="tab-inject" class="tab-panel">
+        <div class="panel-card">
+          <div class="panel-title">LIVE WEATHER INJECTOR</div>
+          <p class="small-note">Applied identically to BOTH Baseline and Optimised runs. Large wind shifts (>20°) trigger immediate Hungarian re-planning.</p>
+          <label class="slider-row">
+            <span>Wind Direction (toward °): <b id="inj-dir-val">45°</b></span>
+            <input type="range" id="inj-dir" min="0" max="359" value="45" />
+          </label>
+          <label class="slider-row">
+            <span>Wind Speed (m/s): <b id="inj-spd-val">7.5 m/s</b></span>
+            <input type="range" id="inj-spd" min="0" max="20" step="0.5" value="7.5" />
+          </label>
+          <label class="slider-row">
+            <span>Moisture Shift (drought ↔ wet): <b id="inj-moist-val">0.00</b></span>
+            <input type="range" id="inj-moist" min="-0.12" max="0.10" step="0.01" value="0" />
+          </label>
+          <div class="btn-row">
+            <button id="btn-apply-weather" class="btn primary">Apply Weather</button>
+            <button id="btn-clear-weather" class="btn">Restore Schedule</button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title">QUICK STRESS PRESETS</div>
+          <div class="preset-stack">
+            <button id="preset-veer" class="btn warn">+55° Sudden Wind Veer + Gust</button>
+            <button id="preset-drought" class="btn warn">Severe Drought (−0.08 Moisture)</button>
+            <button id="preset-calm" class="btn">Calm Night Conditions (2.5 m/s)</button>
+            <button id="preset-spot" class="btn danger">Ignite NE Ridge Hotspot (22, 39)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Data Quality, AI Validation & Benchmarks -->
+      <div id="tab-audit" class="tab-panel">
+        <div class="panel-card">
+          <div class="panel-title">DATA QUALITY SUMMARY (preprocess.py)</div>
+          <div id="quality-box" class="audit-table">Loading…</div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title">AI PROPAGATION VALIDATION (SCENARIO HOLDOUT)</div>
+          <div id="ai-box" class="audit-table">Loading…</div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title">MULTI-SEED BENCHMARK (MEAN ± STD)</div>
+          <div id="bench-box" class="audit-table">Loading…</div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

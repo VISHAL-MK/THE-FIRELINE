@@ -1,0 +1,8 @@
+unit_id,unit_type,base_row,base_col,speed_cells_per_step,max_capacity,action_radius,retardant_power,cooldown_steps,is_aerial,safety_max_intensity
+GC-1,ground_crew,10,50,2.5,8.0,0,0.85,2,0,0.6
+GC-2,ground_crew,52,16,2.5,8.0,0,0.85,2,0,0.6
+GC-3,ground_crew,10,50,2.5,8.0,0,0.85,2,0,0.6
+FE-1,fire_engine,10,50,4.0,12.0,1,0.72,3,0,0.72
+FE-2,fire_engine,52,16,4.0,12.0,1,0.72,3,0,0.72
+BD-1,bulldozer,10,50,1.8,16.0,0,1.0,3,0,0.55
+AT-1,air_tanker,52,16,11.0,6.0,1,0.9,4,1,99.0

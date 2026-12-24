@@ -1,0 +1,665 @@
+{
+  "n_seeds": 12,
+  "steps_per_episode": 42,
+  "seeds": [
+    42,
+    59,
+    76,
+    93,
+    110,
+    127,
+    144,
+    161,
+    178,
+    195,
+    212,
+    229
+  ],
+  "baseline": {
+    "burned_area_ha": {
+      "mean": 562.167,
+      "std": 384.751,
+      "min": 5.0,
+      "max": 922.0
+    },
+    "containment_time_min": {
+      "mean": 244.167,
+      "std": 141.978,
+      "min": 20.0,
+      "max": 420.0
+    },
+    "var_loss": {
+      "mean": 137.482,
+      "std": 96.182,
+      "min": 0.32,
+      "max": 212.843
+    },
+    "total_travel_km": {
+      "mean": 41.723,
+      "std": 22.581,
+      "min": 4.85,
+      "max": 71.65
+    },
+    "water_spent": {
+      "mean": 56.167,
+      "std": 37.024,
+      "min": 2.0,
+      "max": 103.0
+    },
+    "hectares_saved": {
+      "mean": 475.667,
+      "std": 366.34,
+      "min": 96.0,
+      "max": 1087.0
+    },
+    "resource_efficiency": {
+      "mean": 93.939,
+      "std": 166.206,
+      "min": 1.157,
+      "max": 543.5
+    },
+    "avg_tick_ms": {
+      "mean": 8.289,
+      "std": 3.583,
+      "min": 2.08,
+      "max": 14.01
+    },
+    "containment_rate": {
+      "mean": 0.917,
+      "std": 0.0
+    }
+  },
+  "optimized": {
+    "burned_area_ha": {
+      "mean": 170.583,
+      "std": 262.343,
+      "min": 5.0,
+      "max": 772.0
+    },
+    "containment_time_min": {
+      "mean": 139.167,
+      "std": 103.639,
+      "min": 30.0,
+      "max": 340.0
+    },
+    "var_loss": {
+      "mean": 31.691,
+      "std": 55.261,
+      "min": 0.349,
+      "max": 172.331
+    },
+    "total_travel_km": {
+      "mean": 29.908,
+      "std": 20.481,
+      "min": 6.97,
+      "max": 69.06
+    },
+    "water_spent": {
+      "mean": 19.417,
+      "std": 16.716,
+      "min": 2.0,
+      "max": 45.0
+    },
+    "hectares_saved": {
+      "mean": 867.25,
+      "std": 298.046,
+      "min": 226.0,
+      "max": 1148.0
+    },
+    "resource_efficiency": {
+      "mean": 140.638,
+      "std": 149.942,
+      "min": 5.136,
+      "max": 543.5
+    },
+    "avg_tick_ms": {
+      "mean": 11.491,
+      "std": 7.013,
+      "min": 4.75,
+      "max": 26.88
+    },
+    "containment_rate": {
+      "mean": 1.0,
+      "std": 0.0
+    }
+  },
+  "wind_shift_baseline": {
+    "burned_area_ha": {
+      "mean": 901.667,
+      "std": 626.457,
+      "min": 5.0,
+      "max": 1512.0
+    },
+    "containment_time_min": {
+      "mean": 299.167,
+      "std": 172.117,
+      "min": 20.0,
+      "max": 420.0
+    },
+    "var_loss": {
+      "mean": 175.065,
+      "std": 123.153,
+      "min": 0.32,
+      "max": 276.546
+    },
+    "total_travel_km": {
+      "mean": 54.075,
+      "std": 29.345,
+      "min": 4.85,
+      "max": 77.1
+    },
+    "water_spent": {
+      "mean": 56.75,
+      "std": 36.21,
+      "min": 2.0,
+      "max": 96.0
+    },
+    "hectares_saved": {
+      "mean": 557.083,
+      "std": 574.828,
+      "min": 5.0,
+      "max": 1600.0
+    },
+    "resource_efficiency": {
+      "mean": 92.497,
+      "std": 207.864,
+      "min": 1.04,
+      "max": 746.5
+    },
+    "avg_tick_ms": {
+      "mean": 14.049,
+      "std": 7.465,
+      "min": 2.02,
+      "max": 25.92
+    },
+    "containment_rate": {
+      "mean": 0.333,
+      "std": 0.0
+    }
+  },
+  "wind_shift_optimized": {
+    "burned_area_ha": {
+      "mean": 312.083,
+      "std": 489.977,
+      "min": 5.0,
+      "max": 1481.0
+    },
+    "containment_time_min": {
+      "mean": 176.667,
+      "std": 149.629,
+      "min": 30.0,
+      "max": 420.0
+    },
+    "var_loss": {
+      "mean": 52.723,
+      "std": 86.359,
+      "min": 0.349,
+      "max": 253.863
+    },
+    "total_travel_km": {
+      "mean": 38.652,
+      "std": 31.927,
+      "min": 6.97,
+      "max": 91.85
+    },
+    "water_spent": {
+      "mean": 25.5,
+      "std": 24.264,
+      "min": 2.0,
+      "max": 68.0
+    },
+    "hectares_saved": {
+      "mean": 1146.667,
+      "std": 586.18,
+      "min": 4.0,
+      "max": 1572.0
+    },
+    "resource_efficiency": {
+      "mean": 171.923,
+      "std": 213.809,
+      "min": 1.0,
+      "max": 746.5
+    },
+    "avg_tick_ms": {
+      "mean": 13.989,
+      "std": 8.356,
+      "min": 3.99,
+      "max": 27.74
+    },
+    "containment_rate": {
+      "mean": 0.917,
+      "std": 0.0
+    }
+  },
+  "percent_delta_opt_vs_base": {
+    "burned_area_pct": -69.7,
+    "var_loss_pct": -76.9,
+    "containment_time_pct": -43.0,
+    "travel_km_pct": -28.3,
+    "efficiency_pct": 49.7,
+    "wind_shift_burned_pct": -65.4
+  },
+  "ai_metrics": {
+    "ignition": {
+      "pr_auc": 0.1851,
+      "iou": 0.1667,
+      "dice": 0.2857,
+      "brier": 0.0573,
+      "pos_rate": 0.0638,
+      "threshold": 0.2,
+      "backend": "xgboost",
+      "train_cells": 2959,
+      "val_cells": 1019,
+      "positive_cells": 272,
+      "split": "spatial_quadrant_br_holdout"
+    },
+    "spread": {
+      "backend": "xgboost",
+      "split": "scenario_holdout (10 train / 4 val)",
+      "horizons": {
+        "+10m": {
+          "physics_prior": {
+            "pr_auc": 0.6041,
+            "iou": 0.4066,
+            "dice": 0.5782,
+            "brier": 0.0872,
+            "pos_rate": 0.1506,
+            "threshold": 0.35
+          },
+          "ai_residual": {
+            "pr_auc": 0.6525,
+            "iou": 0.4276,
+            "dice": 0.5991,
+            "brier": 0.0841,
+            "pos_rate": 0.1506,
+            "threshold": 0.35
+          },
+          "ai_only": {
+            "pr_auc": 0.6664,
+            "iou": 0.4423,
+            "dice": 0.6133,
+            "brier": 0.0787,
+            "pos_rate": 0.1506,
+            "threshold": 0.35
+          },
+          "train_samples": 10027,
+          "val_samples": 7193
+        },
+        "+30m": {
+          "physics_prior": {
+            "pr_auc": 0.6803,
+            "iou": 0.4194,
+            "dice": 0.591,
+            "brier": 0.13,
+            "pos_rate": 0.2192,
+            "threshold": 0.35
+          },
+          "ai_residual": {
+            "pr_auc": 0.7778,
+            "iou": 0.5128,
+            "dice": 0.6779,
+            "brier": 0.1057,
+            "pos_rate": 0.2192,
+            "threshold": 0.35
+          },
+          "ai_only": {
+            "pr_auc": 0.7909,
+            "iou": 0.5409,
+            "dice": 0.7021,
+            "brier": 0.0914,
+            "pos_rate": 0.2192,
+            "threshold": 0.35
+          },
+          "train_samples": 11739,
+          "val_samples": 9141
+        },
+        "+60m": {
+          "physics_prior": {
+            "pr_auc": 0.647,
+            "iou": 0.3793,
+            "dice": 0.55,
+            "brier": 0.1689,
+            "pos_rate": 0.2603,
+            "threshold": 0.35
+          },
+          "ai_residual": {
+            "pr_auc": 0.7829,
+            "iou": 0.4815,
+            "dice": 0.65,
+            "brier": 0.1363,
+            "pos_rate": 0.2603,
+            "threshold": 0.35
+          },
+          "ai_only": {
+            "pr_auc": 0.7963,
+            "iou": 0.504,
+            "dice": 0.6702,
+            "brier": 0.1085,
+            "pos_rate": 0.2603,
+            "threshold": 0.35
+          },
+          "train_samples": 10263,
+          "val_samples": 8207
+        }
+      }
+    }
+  },
+  "episodes": {
+    "baseline": [
+      {
+        "burned_area_ha": 5.0,
+        "active_at_end": 0,
+        "contained": true,
+        "containment_time_min": 30.0,
+        "var_loss": 0.349,
+        "total_travel_km": 7.24,
+        "water_spent": 2.0,
+        "hectares_saved": 1087.0,
+        "resource_efficiency": 543.5,
+        "ember_spots": 0,
+        "avg_tick_ms": 2.08
+      },
+      {
+        "burned_area_ha": 769.0,
+        "active_at_end": 1,
+        "contained": false,
+        "containment_time_min": 420.0,
+        "var_loss": 201.711,
+        "total_travel_km": 71.65,
+        "water_spent": 97.0,
+        "hectares_saved": 399.0,
+        "resource_efficiency": 4.113,
+        "ember_spots": 19,
+        "avg_tick_ms": 13.32
+      },
+      {
+        "burned_area_ha": 6.0,
+        "active_at_end": 0,
+        "contained": true,
+        "containment_time_min": 20.0,
+        "var_loss": 0.32,
+        "total_travel_km": 4.85,
+        "water_spent": 2.0,
+        "hectares_saved": 678.0,
+        "resource_efficiency": 339.0,
+        "ember_spots": 0,
+        "avg_tick_ms": 2.47
+      },
+      {
+        "burned_area_ha": 831.0,
+        "active_at_end": 0,
+        "contained": true,
+        "containment_time_min": 260.0,
+        "var_loss": 205.746,
+        "total_travel_km": 41.91,
+        "water_spent": 61.0,
+        "hectares_saved": 233.0,
+        "resource_efficiency": 3.82,
+        "ember_spots": 32,
+        "avg_tick_ms": 6.61
+      },
+      {
+        "burned_area_ha": 22.0,
+        "active_at_end": 0,
+        "contained": true,
+        "containment_time_min": 70.0,
+        "var_loss": 1.682,
+        "total_travel_km": 17.95,
+        "water_spent": 7.0,
+        "hectares_saved": 1019.0,
+        "resource_efficiency": 145.571,
+        "ember_spots": 0,
+        "avg_tick_ms": 5.31
+      },
+      {
+        "burned_area_ha": 883.0,
+        "active_at_end": 0,
+        "contained": true,
+        "containment_time_min": 290.0,
+        "var_loss": 207.759,
+        "total_travel_km": 47.54,
+        "water_spent": 77.0,
+        "hectares_saved": 124.0,
+        "resource_efficiency": 1.61,
+        "ember_spots": 28,
+        "avg_tick_ms": 8.21
+      },
+      {
+        "burned_area_ha": 922.0,
+        "active_at_end": 0,
+        "contained": true,
+        "containment_time_min": 400.0,
+        "var_loss": 212.843,
+        "total_travel_km": 67.82,
+        "water_spent": 83.0,
+        "hectares_saved": 96.0,
+        "resource_efficiency": 1.157,
+        "ember_spots": 24,
+        "avg_tick_ms": 9.62
+      },
+      {
+        "burned_area_ha": 849.0,
+        "active_at_end": 0,
+        "contained": true,
+        "containment_time_min": 400.0,
+        "var_loss": 204.801,
+        "total_travel_km": 66.17,
+        "water_spent": 103.0,
+        "hectares_saved": 258.0,
+        "resource_efficiency": 2.505,
+        "ember_spots": 22,
+        "avg_tick_ms": 14.01
+      },
+      {
+        "burned_area_ha": 824.0,
+        "active_at_end": 0,
+        "contained": true,
+        "containment_time_min": 350.0,
+        "var_loss": 211.973,
+        "total_travel_km": 60.57,
+        "water_spent": 84.0,
+        "hectares_saved": 350.0,
+        "resource_efficiency": 4.167,
+        "ember_spots": 28,
+        "avg_tick_ms": 9.37
+      },
+      {
+        "burned_area_ha": 755.0,
+        "active_at_end": 0,
+        "contained": true,
+        "containment_time_min": 280.0,
+        "var_loss": 194.246,
+        "total_travel_km": 43.95,
+        "water_spent": 66.0,
+        "hectares_saved": 226.0,
+        "resource_efficiency": 3.424,
+        "ember_spots": 22,
+        "avg_tick_ms": 10.67
+      },
+      {
+        "burned_area_ha": 827.0,
+        "active_at_end": 0,
+        "contained": true,
+        "containment_time_min": 300.0,
+        "var_loss": 204.244,
+        "total_travel_km": 48.92,
+        "water_spent": 78.0,
+        "hectares_saved": 171.0,
+        "resource_efficiency": 2.192,
+        "ember_spots": 26,
+        "avg_tick_ms": 10.02
+      },
+      {
+        "burned_area_ha": 53.0,
+        "active_at_end": 0,
+        "contained": true,
+        "containment_time_min": 110.0,
+        "var_loss": 4.109,
+        "total_travel_km": 22.11,
+        "water_spent": 14.0,
+        "hectares_saved": 1067.0,
+        "resource_efficiency": 76.214,
+        "ember_spots": 1,
+        "avg_tick_ms": 7.78
+      }
+    ],
+    "optimized": [
+      {
+        "burned_area_ha": 5.0,
+        "active_at_end": 0,
+        "contained": true,
+        "containment_time_min": 30.0,
+        "var_loss": 0.349,
+        "total_travel_km": 7.56,
+        "water_spent": 2.0,
+        "hectares_saved": 1087.0,
+        "resource_efficiency": 543.5,
+        "ember_spots": 0,
+        "avg_tick_ms": 4.75
+      },
+      {
+        "burned_area_ha": 20.0,
+        "active_at_end": 0,
+        "contained": true,
+        "containment_time_min": 60.0,
+        "var_loss": 1.171,
+        "total_travel_km": 14.09,
+        "water_spent": 4.0,
+        "hectares_saved": 1148.0,
+        "resource_efficiency": 287.0,
+        "ember_spots": 0,
+        "avg_tick_ms": 7.95
+      },
+      {
+        "burned_area_ha": 7.0,
+        "active_at_end": 0,
+        "contained": true,
+        "containment_time_min": 30.0,
+        "var_loss": 0.366,
+        "total_travel_km": 6.97,
+        "water_spent": 4.0,
+        "hectares_saved": 677.0,
+        "resource_efficiency": 169.25,
+        "ember_spots": 0,
+        "avg_tick_ms": 4.76
+      },
+      {
+        "burned_area_ha": 117.0,
+        "active_at_end": 0,
+        "contained": true,
+        "containment_time_min": 170.0,
+        "var_loss": 16.574,
+        "total_travel_km": 35.1,
+        "water_spent": 23.0,
+        "hectares_saved": 947.0,
+        "resource_efficiency": 41.174,
+        "ember_spots": 2,
+        "avg_tick_ms": 10.72
+      },
+      {
+        "burned_area_ha": 724.0,
+        "active_at_end": 0,
+        "contained": true,
+        "containment_time_min": 340.0,
+        "var_loss": 133.52,
+        "total_travel_km": 69.06,
+        "water_spent": 45.0,
+        "hectares_saved": 317.0,
+        "resource_efficiency": 7.044,
+        "ember_spots": 19,
+        "avg_tick_ms": 26.88
+      },
+      {
+        "burned_area_ha": 63.0,
+        "active_at_end": 0,
+        "contained": true,
+        "containment_time_min": 120.0,
+        "var_loss": 8.924,
+        "total_travel_km": 26.2,
+        "water_spent": 13.0,
+        "hectares_saved": 944.0,
+        "resource_efficiency": 72.615,
+        "ember_spots": 2,
+        "avg_tick_ms": 8.44
+      },
+      {
+        "burned_area_ha": 122.0,
+        "active_at_end": 0,
+        "contained": true,
+        "containment_time_min": 220.0,
+        "var_loss": 18.589,
+        "total_travel_km": 46.1,
+        "water_spent": 40.0,
+        "hectares_saved": 896.0,
+        "resource_efficiency": 22.4,
+        "ember_spots": 6,
+        "avg_tick_ms": 12.4
+      },
+      {
+        "burned_area_ha": 16.0,
+        "active_at_end": 0,
+        "contained": true,
+        "containment_time_min": 70.0,
+        "var_loss": 1.116,
+        "total_travel_km": 17.61,
+        "water_spent": 7.0,
+        "hectares_saved": 1091.0,
+        "resource_efficiency": 155.857,
+        "ember_spots": 0,
+        "avg_tick_ms": 6.74
+      },
+      {
+        "burned_area_ha": 40.0,
+        "active_at_end": 0,
+        "contained": true,
+        "containment_time_min": 80.0,
+        "var_loss": 5.331,
+        "total_travel_km": 20.74,
+        "water_spent": 8.0,
+        "hectares_saved": 1134.0,
+        "resource_efficiency": 141.75,
+        "ember_spots": 0,
+        "avg_tick_ms": 9.34
+      },
+      {
+        "burned_area_ha": 140.0,
+        "active_at_end": 0,
+        "contained": true,
+        "containment_time_min": 180.0,
+        "var_loss": 20.973,
+        "total_travel_km": 38.79,
+        "water_spent": 38.0,
+        "hectares_saved": 841.0,
+        "resource_efficiency": 22.132,
+        "ember_spots": 4,
+        "avg_tick_ms": 12.09
+      },
+      {
+        "burned_area_ha": 772.0,
+        "active_at_end": 0,
+        "contained": true,
+        "containment_time_min": 320.0,
+        "var_loss": 172.331,
+        "total_travel_km": 65.41,
+        "water_spent": 44.0,
+        "hectares_saved": 226.0,
+        "resource_efficiency": 5.136,
+        "ember_spots": 21,
+        "avg_tick_ms": 25.66
+      },
+      {
+        "burned_area_ha": 21.0,
+        "active_at_end": 0,
+        "contained": true,
+        "containment_time_min": 50.0,
+        "var_loss": 1.047,
+        "total_travel_km": 11.27,
+        "water_spent": 5.0,
+        "hectares_saved": 1099.0,
+        "resource_efficiency": 219.8,
+        "ember_spots": 0,
+        "avg_tick_ms": 8.16
+      }
+    ]
+  }
+}
